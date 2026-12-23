@@ -22,6 +22,7 @@ import sys
 from typing import Any
 
 from gpu_radar import (
+    DEFAULT_RUNPOD_REF_CODE,
     build_runpod_url,
     filter_offers,
     format_markdown_table,
@@ -113,7 +114,7 @@ def handle_tool_call(name: str, arguments: dict[str, Any] | None) -> dict[str, A
         tpl = TEMPLATES.get(key)
         if not tpl:
             return {"content": [{"type": "text", "text": f"Unknown workload: {key}"}], "isError": True}
-        ref = os.environ.get("RUNPOD_REF_CODE", "").strip()
+        ref = os.environ.get("RUNPOD_REF_CODE", "").strip() or DEFAULT_RUNPOD_REF_CODE
         tpl_id = os.environ.get(tpl["env_var"], "").strip()
         url = build_runpod_url(ref_code=ref, template_id=tpl_id)
         text = (
