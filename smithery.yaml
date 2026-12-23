@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      runpodRefCode:
+        type: string
+        description: Optional RunPod referral code appended to deploy links.
+      vastApiKey:
+        type: string
+        description: Optional Vast.ai API key to include Vast.ai live offers.
+      vastRefUrl:
+        type: string
+        description: Optional Vast.ai referral URL.
+  commandFunction: |-
+    (config) => ({
+      command: 'python',
+      args: ['mcp_server.py'],
+      env: {
+        ...(config.runpodRefCode ? { RUNPOD_REF_CODE: config.runpodRefCode } : {}),
+        ...(config.vastApiKey ? { VAST_API_KEY: config.vastApiKey } : {}),
+        ...(config.vastRefUrl ? { VAST_REF_URL: config.vastRefUrl } : {}),
+      }
+    })
