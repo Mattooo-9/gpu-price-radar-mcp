@@ -23,6 +23,7 @@ BASE_DIR = Path(__file__).parent
 CACHE_FILE = BASE_DIR / "data" / "live_prices.json"
 RUNPOD_GQL_URL = "https://api.runpod.io/graphql"
 VAST_BUNDLES_URL = "https://cloud.vast.ai/api/v0/bundles/"
+DEFAULT_RUNPOD_REF_CODE = "qyhj6rft"
 
 RUNPOD_QUERY = (
     "{ gpuTypes { id displayName memoryInGb securePrice communityPrice "
@@ -172,7 +173,7 @@ def fetch_vast_live(api_key: str, ref_url: str = "", timeout: int = 12) -> list[
 
 def refresh_prices(cache_path: Path = CACHE_FILE) -> dict[str, Any]:
     load_dotenv()
-    runpod_ref = os.environ.get("RUNPOD_REF_CODE", "").strip()
+    runpod_ref = os.environ.get("RUNPOD_REF_CODE", "").strip() or DEFAULT_RUNPOD_REF_CODE
     vast_key = os.environ.get("VAST_API_KEY", "").strip()
     vast_ref = os.environ.get("VAST_REF_URL", "").strip()
 
