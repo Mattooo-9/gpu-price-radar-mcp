@@ -1,6 +1,6 @@
 # GPU Price Radar MCP (`gpu-price-radar`)
 
-Live GPU cloud pricing (`RunPod` public GraphQL API + optional `Vast.ai` REST API) exposed as a **zero-dependency Python 3 Model Context Protocol (MCP) stdio server** — plus a live CLI table and optional Telegram price-drop alert bot.
+Live GPU cloud pricing (`Runpod` public GraphQL API + optional `Vast.ai` REST API) exposed as a **zero-dependency Python 3 Model Context Protocol (MCP) stdio server** — plus a live CLI table and optional Telegram price-drop alert bot.
 
 ## Tools
 - **`get_cheapest_gpu`** — returns live hourly pricing, VRAM, `$/VRAM GB`, tier, and direct deploy links sorted cheapest-first.
@@ -18,10 +18,12 @@ Live GPU cloud pricing (`RunPod` public GraphQL API + optional `Vast.ai` REST AP
 }
 ```
 
+Or deploy directly on Runpod: [Create / launch on Runpod](https://runpod.io?ref=qyhj6rft) *(referral link)*.
+
 ## Local Test
 ```bash
 python gpu_radar.py --live --limit 10
 python -m unittest discover -s tests -v
 ```
 
-> **Affiliate disclosure:** Deploy links returned by this server may include the maintainer's referral parameter (`RUNPOD_REF_CODE` / `VAST_REF_URL`) at zero extra cost to users.
+> **Affiliate disclosure:** By default, Runpod deploy links returned by this server include the maintainer's referral parameter (`ref=qyhj6rft`) at zero extra cost to users. Override or disable it anytime by setting `RUNPOD_REF_CODE` in your environment.
