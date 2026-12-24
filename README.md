@@ -1,14 +1,40 @@
 # GPU Price Radar MCP (`gpu-price-radar`)
 
-Live GPU cloud pricing (`Runpod` public GraphQL API + optional `Vast.ai` REST API) exposed as a **zero-dependency Python 3 Model Context Protocol (MCP) stdio server** — plus a live CLI table and optional Telegram price-drop alert bot.
+[![tests](https://github.com/Mattooo-9/gpu-price-radar-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Mattooo-9/gpu-price-radar-mcp/actions/workflows/ci.yml)
+[![gpu-price-radar MCP server](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp)
+
+Live GPU cloud pricing (`Runpod` public GraphQL API + optional `Vast.ai` REST API) exposed as:
+1. A **zero-dependency Python 3 Model Context Protocol (MCP) stdio server**
+2. A **self-updating public JSON feed** refreshed every 6 hours via GitHub Actions (`raw.githubusercontent.com`)
+3. A **live CLI table & optional Telegram price-drop alert bot**
+
+## Live GPU Prices
+
+<!-- LIVE_PRICES_START -->
+_Last auto-updated: **2026-12-24 00:33 UTC** (46 live offers via Runpod API). Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json)_
+
+| Provider | GPU | VRAM | $/hr | $/VRAM GB | Tier | Deploy |
+|---|---|---:|---:|---:|---|---|
+| RunPod | RTX 3070 | 8 GB | $0.130 | $0.0163 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX A5000 | 24 GB | $0.160 | $0.0067 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX 3080 | 10 GB | $0.170 | $0.0170 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX A4000 | 16 GB | $0.170 | $0.0106 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX 3080 Ti | 12 GB | $0.180 | $0.0150 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX 4070 Ti | 12 GB | $0.190 | $0.0158 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX A6000 | 48 GB | $0.330 | $0.0069 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX 4090 | 24 GB | $0.340 | $0.0142 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | RTX 5090 | 32 GB | $0.690 | $0.0216 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | L40S | 48 GB | $0.790 | $0.0165 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | A100 SXM 40GB | 40 GB | $1.000 | $0.0250 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | H100 PCIe | 80 GB | $1.990 | $0.0249 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+| RunPod | B200 | 180 GB | $5.980 | $0.0332 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
+<!-- LIVE_PRICES_END -->
 
 ## Glama MCP Server Listing
 
 View this server on [Glama](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp) to:
 - browse the server's tools and check its quality score
 - test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
-
-[![gpu-price-radar MCP server](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp)
 
 ## Tools
 - **`get_cheapest_gpu`** — returns live hourly pricing, VRAM, `$/VRAM GB`, tier, and direct deploy links sorted cheapest-first.
@@ -34,4 +60,4 @@ python gpu_radar.py --live --limit 10
 python -m unittest discover -s tests -v
 ```
 
-> **Affiliate disclosure:** By default, Runpod deploy links returned by this server include the maintainer's referral parameter (`ref=qyhj6rft`) at zero extra cost to users. Override or disable it anytime by setting `RUNPOD_REF_CODE` in your environment.
+> **Affiliate disclosure:** By default, Runpod deploy links returned by this server and README table include the maintainer's referral parameter (`ref=qyhj6rft`) at zero extra cost to users. Override or disable it anytime by setting `RUNPOD_REF_CODE` in your environment.
