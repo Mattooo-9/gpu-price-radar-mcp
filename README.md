@@ -2,6 +2,14 @@
 
 Live GPU cloud pricing (`Runpod` public GraphQL API + optional `Vast.ai` REST API) exposed as a **zero-dependency Python 3 Model Context Protocol (MCP) stdio server** — plus a live CLI table and optional Telegram price-drop alert bot.
 
+## Glama MCP Server Listing
+
+View this server on [Glama](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp) to:
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![gpu-price-radar MCP server](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp)
+
 ## Tools
 - **`get_cheapest_gpu`** — returns live hourly pricing, VRAM, `$/VRAM GB`, tier, and direct deploy links sorted cheapest-first.
 - **`get_recommended_template`** — recommends ready-to-deploy stacks (`wan-video`, `flux`, `vllm-qwen`) with minimum VRAM and GPU guidance.
