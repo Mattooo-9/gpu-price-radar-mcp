@@ -43,7 +43,8 @@ def main() -> None:
         f"{START}\n"
         f"_Last auto-updated: **{snap['updated_utc']}** ({snap['count']} live offers via Runpod API"
         f"{' + Vast.ai' if any(o['provider'] == 'Vast.ai' for o in snap['offers']) else ''}). "
-        f"Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json)_\n\n"
+        f"Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json) · "
+        f"[Compare LLM API prices](https://github.com/Mattooo-9/ai-model-price-radar-mcp)_\n\n"
         f"{format_markdown_table(featured)}\n"
         f"{END}"
     )
