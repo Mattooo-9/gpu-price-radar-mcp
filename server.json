@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Mattooo-9/gpu-price-radar-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Python MCP server exposing live GPU cloud hourly pricing from Runpod and Vast.ai plus recommended ComfyUI/vLLM templates.",
+  "repository": {
+    "url": "https://github.com/Mattooo-9/gpu-price-radar-mcp",
+    "source": "github"
+  }
+}
