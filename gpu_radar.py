@@ -153,19 +153,16 @@ def fetch_runpod_live(ref_code: str = "", timeout: int = 12) -> list[dict[str, A
     return parse_runpod_response(data, ref_code=ref_code)
 
 
-def fetch_vast_live(api_key: str, ref_url: str = "", timeout: int = 12) -> list[dict[str, Any]]:
-    if not api_key:
-        return []
+def fetch_vast_live(api_key: str = "", ref_url: str = "", timeout: int = 12) -> list[dict[str, Any]]:
     q = json.dumps({"rentable": {"eq": True}, "num_gpus": {"eq": 1}, "reliability": {"gte": 0.95}})
     url = VAST_BUNDLES_URL + "?" + urllib.parse.urlencode({"q": q})
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Accept": "application/json",
-            "User-Agent": "GPUAffiliateRadar/1.0",
-        },
-    )
+    headers = {
+        "Accept": "application/json",
+        "User-Agent": "GPUAffiliateRadar/1.0",
+    }
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return parse_vast_response(data, ref_url=ref_url)
@@ -184,11 +181,10 @@ def refresh_prices(cache_path: Path = CACHE_FILE) -> dict[str, Any]:
     except Exception as exc:
         errors.append(f"RunPod: {exc}")
 
-    if vast_key:
-        try:
-            offers.extend(fetch_vast_live(api_key=vast_key, ref_url=vast_ref))
-        except Exception as exc:
-            errors.append(f"Vast.ai: {exc}")
+    try:
+        offers.extend(fetch_vast_live(api_key=vast_key, ref_url=vast_ref))
+    except Exception as exc:
+        errors.append(f"Vast.ai: {exc}")
 
     offers.sort(key=lambda r: r["price_per_hr"])
     snapshot = {
