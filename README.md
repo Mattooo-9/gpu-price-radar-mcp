@@ -11,7 +11,7 @@ Live GPU cloud pricing (`Runpod` public GraphQL API + optional `Vast.ai` REST AP
 ## Live GPU Prices
 
 <!-- LIVE_PRICES_START -->
-_Last auto-updated: **2026-12-24 00:33 UTC** (46 live offers via Runpod API). Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json)_
+_Last auto-updated: **2026-12-24 00:34 UTC** (46 live offers via Runpod API). Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json)_
 
 | Provider | GPU | VRAM | $/hr | $/VRAM GB | Tier | Deploy |
 |---|---|---:|---:|---:|---|---|
