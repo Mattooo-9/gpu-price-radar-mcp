@@ -1,4 +1,5 @@
 .env
-data/
+data/*
+!data/live_prices.json
 __pycache__/
 *.pyc
