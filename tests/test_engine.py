@@ -13,6 +13,7 @@ from alert_bot import find_deals, format_alert_message  # noqa: E402
 from gpu_radar import (  # noqa: E402
     build_runpod_url,
     filter_offers,
+    parse_paralon_response,
     parse_runpod_response,
     parse_vast_response,
 )
@@ -63,6 +64,21 @@ class TestGpuAffiliateEngine(unittest.TestCase):
         self.assertEqual(vrows[0]["deploy_url"], "https://cloud.vast.ai/?ref_id=999")
         self.assertEqual(vrows[1]["price_per_hr"], 1.1)
 
+        paralon_fixture = {
+            "offers": [
+                {"gpu": "RTX 4090", "gpus": 1, "vram_gb": 24, "price_per_gpu_hour_usd": 0.45, "in_stock": True, "spot": False, "url": "https://paraloncloud.com/rent/browse?gpu=RTX+4090&gpus=1&kind=ondemand"},
+                {"gpu": "RTX 4090", "gpus": 1, "vram_gb": 24, "price_per_gpu_hour_usd": 0.405, "in_stock": True, "spot": True, "url": "https://paraloncloud.com/rent/browse?gpu=RTX+4090&gpus=1&kind=spot"},
+                {"gpu": "RTX 5090", "gpus": 2, "vram_gb": 32, "price_per_gpu_hour_usd": 0.5, "in_stock": True, "spot": False, "url": "https://paraloncloud.com/rent/browse?gpu=RTX+5090&gpus=2"},
+                {"gpu": "RTX A6000", "gpus": 1, "vram_gb": 48, "price_per_gpu_hour_usd": 0.47, "in_stock": False, "spot": False, "url": "https://paraloncloud.com/pricing/rtx-a6000"},
+            ]
+        }
+        prows = parse_paralon_response(paralon_fixture)
+        self.assertEqual(len(prows), 1)
+        self.assertEqual(prows[0]["provider"], "ParalonCloud")
+        self.assertEqual(prows[0]["price_per_hr"], 0.405)
+        self.assertEqual(prows[0]["tier"], "spot")
+        self.assertIn("paraloncloud.com/rent/browse", prows[0]["deploy_url"])
+
     def test_mcp_protocol_and_template_url(self) -> None:
         init = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
         self.assertEqual(init["result"]["serverInfo"]["name"], "gpu-price-radar")
@@ -83,6 +99,17 @@ class TestGpuAffiliateEngine(unittest.TestCase):
         self.assertFalse(tpl["result"]["isError"])
         self.assertIn("Wan", tpl["result"]["content"][0]["text"])
         self.assertIn("Affiliate disclosure", tpl["result"]["content"][0]["text"])
+
+        ltx = handle_rpc(
+            {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {"name": "get_recommended_template", "arguments": {"workload": "ltx-video"}},
+            }
+        )
+        self.assertFalse(ltx["result"]["isError"])
+        self.assertIn("LTX-2.5", ltx["result"]["content"][0]["text"])
 
         self.assertEqual(
             build_runpod_url("abc", "tpl42"),

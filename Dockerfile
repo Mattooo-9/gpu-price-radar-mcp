@@ -1,5 +1,7 @@
 FROM python:3.12-slim
 
+LABEL io.modelcontextprotocol.server.name="io.github.Mattooo-9/gpu-price-radar-mcp"
+
 WORKDIR /app
 
 # Create non-root user for safe MCP execution checks

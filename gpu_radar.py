@@ -2,7 +2,8 @@
 
 Queries:
   - RunPod public GraphQL API (https://api.runpod.io/graphql — no key required)
-  - Vast.ai REST API (https://cloud.vast.ai/api/v0/bundles/ — requires VAST_API_KEY)
+  - Vast.ai REST API (https://cloud.vast.ai/api/v0/bundles/ — works without key; VAST_API_KEY optional)
+  - ParalonCloud public JSON API (https://paraloncloud.com/pricing-api/offers — no key required)
 
 Run:
     python gpu_radar.py --live
@@ -23,6 +24,7 @@ BASE_DIR = Path(__file__).parent
 CACHE_FILE = BASE_DIR / "data" / "live_prices.json"
 RUNPOD_GQL_URL = "https://api.runpod.io/graphql"
 VAST_BUNDLES_URL = "https://cloud.vast.ai/api/v0/bundles/"
+PARALON_OFFERS_URL = "https://paraloncloud.com/pricing-api/offers"
 DEFAULT_RUNPOD_REF_CODE = "qyhj6rft"
 
 RUNPOD_QUERY = (
@@ -137,6 +139,56 @@ def parse_vast_response(payload: dict[str, Any], ref_url: str = "") -> list[dict
     return rows
 
 
+def parse_paralon_response(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    offers = payload.get("offers") or []
+    best_by_gpu: dict[str, dict[str, Any]] = {}
+    for o in offers:
+        if not o.get("in_stock", False):
+            continue
+        if int(o.get("gpus") or 0) != 1:
+            continue
+        price = o.get("price_per_gpu_hour_usd")
+        if not isinstance(price, (int, float)) or float(price) <= 0:
+            continue
+        price_hr = float(price)
+        vram_gb = int(o.get("vram_gb") or 0)
+        gpu_name = str(o.get("gpu") or o.get("name") or "Unknown").strip()
+        offer_url = str(o.get("url") or "https://paraloncloud.com/pricing").strip()
+        if not offer_url.startswith(("http://", "https://")):
+            offer_url = "https://paraloncloud.com/pricing"
+        is_spot = bool(o.get("spot", False))
+        rec = {
+            "provider": "ParalonCloud",
+            "gpu_id": gpu_name,
+            "gpu_name": gpu_name,
+            "vram_gb": vram_gb,
+            "price_per_hr": round(price_hr, 4),
+            "price_per_vram_gb": round(price_hr / vram_gb, 5) if vram_gb else None,
+            "tier": "spot" if is_spot else "ondemand",
+            "verified": False,
+            "deploy_url": offer_url,
+        }
+        prev = best_by_gpu.get(gpu_name)
+        if prev is None or rec["price_per_hr"] < prev["price_per_hr"]:
+            best_by_gpu[gpu_name] = rec
+    rows = list(best_by_gpu.values())
+    rows.sort(key=lambda r: r["price_per_hr"])
+    return rows
+
+
+def fetch_paralon_live(timeout: int = 12) -> list[dict[str, Any]]:
+    req = urllib.request.Request(
+        PARALON_OFFERS_URL,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "GPUAffiliateRadar/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return parse_paralon_response(data)
+
+
 def fetch_runpod_live(ref_code: str = "", timeout: int = 12) -> list[dict[str, Any]]:
     body = json.dumps({"query": RUNPOD_QUERY}).encode("utf-8")
     req = urllib.request.Request(
@@ -185,6 +237,11 @@ def refresh_prices(cache_path: Path = CACHE_FILE) -> dict[str, Any]:
         offers.extend(fetch_vast_live(api_key=vast_key, ref_url=vast_ref))
     except Exception as exc:
         errors.append(f"Vast.ai: {exc}")
+
+    try:
+        offers.extend(fetch_paralon_live())
+    except Exception as exc:
+        errors.append(f"ParalonCloud: {exc}")
 
     offers.sort(key=lambda r: r["price_per_hr"])
     snapshot = {
@@ -250,7 +307,7 @@ def format_markdown_table(offers: list[dict[str, Any]]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Live RunPod & Vast.ai GPU price radar")
+    parser = argparse.ArgumentParser(description="Live RunPod, Vast.ai & ParalonCloud GPU price radar")
     parser.add_argument("--live", action="store_true", help="Force live API fetch now")
     parser.add_argument("--query", default="", help="Filter GPU name (e.g., H100, 4090, A100)")
     parser.add_argument("--min-vram", type=int, default=0)

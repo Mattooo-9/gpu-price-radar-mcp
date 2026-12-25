@@ -39,10 +39,17 @@ def main() -> None:
         return
 
     featured = select_featured(snap["offers"])
+    has_vast = any(o["provider"] == "Vast.ai" for o in snap["offers"])
+    has_paralon = any(o["provider"] == "ParalonCloud" for o in snap["offers"])
+    providers = ["Runpod API"]
+    if has_vast:
+        providers.append("Vast.ai")
+    if has_paralon:
+        providers.append("ParalonCloud")
+    attr = " Prices from ParalonCloud linked directly." if has_paralon else ""
     block = (
         f"{START}\n"
-        f"_Last auto-updated: **{snap['updated_utc']}** ({snap['count']} live offers via Runpod API"
-        f"{' + Vast.ai' if any(o['provider'] == 'Vast.ai' for o in snap['offers']) else ''}). "
+        f"_Last auto-updated: **{snap['updated_utc']}** ({snap['count']} live offers via {' + '.join(providers)}).{attr} "
         f"Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json) · "
         f"[Compare LLM API prices](https://github.com/Mattooo-9/ai-model-price-radar-mcp)_\n\n"
         f"{format_markdown_table(featured)}\n"

@@ -34,6 +34,13 @@ SERVER_INFO = {"name": "gpu-price-radar", "version": "1.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 TEMPLATES = {
+    "ltx-video": {
+        "title": "ComfyUI + LTX-2.5 Video/Audio Stack",
+        "min_vram_gb": 24,
+        "recommended_gpus": "RTX 4090 / RTX 5090 / A6000 (quantized) or L40S / A100 / H100",
+        "env_var": "RUNPOD_TEMPLATE_WAN",
+        "notes": "Pre-wired ComfyUI + uv fast boot + persistent /workspace volume for LTX-2.5 audio-video workflows.",
+    },
     "wan-video": {
         "title": "ComfyUI + Wan 2.2/2.6 Video Stack",
         "min_vram_gb": 24,
@@ -60,7 +67,7 @@ TEMPLATES = {
 TOOLS = [
     {
         "name": "get_cheapest_gpu",
-        "description": "Return live RunPod (and Vast.ai if configured) GPU hourly prices sorted cheapest-first with direct deploy links.",
+        "description": "Return live RunPod, Vast.ai, and ParalonCloud GPU hourly prices sorted cheapest-first with direct deploy links.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -73,13 +80,13 @@ TOOLS = [
     },
     {
         "name": "get_recommended_template",
-        "description": "Return a ready-to-deploy December 2026 RunPod template recommendation for ComfyUI Wan video, FLUX.1, or vLLM Qwen.",
+        "description": "Return a ready-to-deploy December 2026 RunPod template recommendation for ComfyUI LTX-2.5/Wan video, FLUX.1, or vLLM Qwen.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "workload": {
                     "type": "string",
-                    "enum": ["wan-video", "flux", "vllm-qwen"],
+                    "enum": ["ltx-video", "wan-video", "flux", "vllm-qwen"],
                     "description": "Target AI workload.",
                 }
             },
@@ -101,9 +108,11 @@ def handle_tool_call(name: str, arguments: dict[str, Any] | None) -> dict[str, A
             max_price_per_hr=float(args["max_price_per_hr"]) if args.get("max_price_per_hr") is not None else None,
             limit=int(args.get("limit") or 8),
         )
+        has_paralon = any(o.get("provider") == "ParalonCloud" for o in rows)
         text = (
             f"Live GPU pricing (updated {snap['updated_utc']}):\n\n"
             + format_markdown_table(rows)
+            + ("\n\nPrices from ParalonCloud (linked directly to each offer URL)." if has_paralon else "")
             + ("\n\nNotes: " + "; ".join(snap["errors"]) if snap.get("errors") else "")
             + "\n\n_(Affiliate disclosure: deploy links may include a referral parameter supporting this feed.)_"
         )
