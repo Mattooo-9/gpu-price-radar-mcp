@@ -11,20 +11,20 @@ Live GPU cloud pricing (**RunPod**, **Vast.ai**, and **ParalonCloud** — zero k
 ## Live GPU Prices
 
 <!-- LIVE_PRICES_START -->
-_Last auto-updated: **2026-12-26 04:45 UTC** (82 live offers via Runpod API + Vast.ai + ParalonCloud). Prices from ParalonCloud linked directly. Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json) · [Compare LLM API prices](https://github.com/Mattooo-9/ai-model-price-radar-mcp)_
+_Last auto-updated: **2026-12-26 12:31 UTC** (82 live offers via Runpod API + Vast.ai + ParalonCloud). Prices from ParalonCloud linked directly. Raw JSON feed: [`data/live_prices.json`](https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json) · [Compare LLM API prices](https://github.com/Mattooo-9/ai-model-price-radar-mcp)_
 
 | Provider | GPU | VRAM | $/hr | $/VRAM GB | Tier | Deploy |
 |---|---|---:|---:|---:|---|---|
-| Vast.ai | RTX 3090 | 24 GB | $0.069 | $0.0029 | community | [Deploy](https://cloud.vast.ai/create/) |
 | ParalonCloud | RTX 3060 Ti | 8 GB | $0.080 | $0.0100 | spot | [Deploy](https://paraloncloud.com/rent/browse?gpu=RTX+3060+Ti&gpus=1&kind=spot) |
+| Vast.ai | RTX 5060 Ti | 16 GB | $0.096 | $0.0060 | community | [Deploy](https://cloud.vast.ai/create/) |
 | Vast.ai | RTX 4070S | 12 GB | $0.103 | $0.0086 | community | [Deploy](https://cloud.vast.ai/create/) |
-| Vast.ai | RTX 5060 Ti | 16 GB | $0.110 | $0.0069 | community | [Deploy](https://cloud.vast.ai/create/) |
+| Vast.ai | RTX 5070 | 12 GB | $0.122 | $0.0102 | community | [Deploy](https://cloud.vast.ai/create/) |
 | RunPod | RTX 3070 | 8 GB | $0.130 | $0.0163 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
-| RunPod | RTX A5000 | 24 GB | $0.160 | $0.0067 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
-| Vast.ai | A100 PCIE | 40 GB | $0.268 | $0.0067 | community | [Deploy](https://cloud.vast.ai/create/) |
+| Vast.ai | RTX 5070 Ti | 16 GB | $0.148 | $0.0093 | community | [Deploy](https://cloud.vast.ai/create/) |
 | RunPod | RTX A6000 | 48 GB | $0.330 | $0.0069 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
 | RunPod | RTX 4090 | 24 GB | $0.340 | $0.0142 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
 | Vast.ai | RTX 5090 | 32 GB | $0.448 | $0.0140 | community | [Deploy](https://cloud.vast.ai/create/) |
+| Vast.ai | A100 PCIE | 40 GB | $0.650 | $0.0163 | community | [Deploy](https://cloud.vast.ai/create/) |
 | RunPod | L40S | 48 GB | $0.790 | $0.0165 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
 | RunPod | H100 PCIe | 80 GB | $1.990 | $0.0249 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
 | RunPod | B200 | 180 GB | $5.980 | $0.0332 | community | [Deploy](https://runpod.io?ref=qyhj6rft) |
