@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Cloud GPU & AI Model Price Radar (RunPod, Vast.ai, ParalonCloud, OpenRouter)</title>
+  <meta name="description" content="Zero-login live cloud GPU hourly pricing comparison (RTX 4090, RTX 5090, A100, H100, B200) and OpenRouter free/paid LLM API break-even calculator. Auto-updated every 6 hours." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #182030;
+      --border: #253047;
+      --text: #e8edf5;
+      --muted: #93a1b8;
+      --accent: #5eead4;
+      --accent-2: #60a5fa;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162238, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .pill strong { color: var(--accent); }
+    .card {
+      background: rgba(18, 23, 34, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    input, select, button {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 11px; font-size: 0.9rem;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+    .btn {
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #fff; font-weight: 600; border: none; padding: 6px 12px;
+      border-radius: 7px; display: inline-block; font-size: 0.84rem;
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(37,48,71,0.7); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; align-items: end; }
+    .calc-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 0.83rem; color: var(--muted); }
+    .result {
+      margin-top: 14px; padding: 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
+    }
+    .result strong { color: var(--accent); font-size: 1.05rem; }
+    pre {
+      background: #080a0f; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; overflow-x: auto; font-size: 0.82rem; margin: 10px 0 0;
+    }
+    footer { color: var(--muted); font-size: 0.82rem; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Live Cloud GPU & AI Model Price Radar</h1>
+        <p class="sub">Zero-login comparison of RunPod, Vast.ai, ParalonCloud & OpenRouter. Auto-updated every 6 hours via GitHub Actions.</p>
+      </div>
+      <div class="badges">
+        <span class="pill">GPU offers: <strong id="gpu-count">…</strong></span>
+        <span class="pill">LLM models: <strong id="model-count">…</strong></span>
+        <span class="pill">Updated: <strong id="updated-at">…</strong></span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Live Cloud GPU Hourly Prices</h2>
+      <div class="controls">
+        <input id="gpu-search" type="search" placeholder="Filter GPU (e.g. 4090, 5090, H100, A100)…" />
+        <select id="provider-filter">
+          <option value="">All providers</option>
+          <option value="RunPod">RunPod</option>
+          <option value="Vast.ai">Vast.ai</option>
+          <option value="ParalonCloud">ParalonCloud</option>
+        </select>
+        <select id="vram-filter">
+          <option value="0">Any VRAM</option>
+          <option value="16">16+ GB</option>
+          <option value="24">24+ GB (FLUX / 4090)</option>
+          <option value="48">48+ GB (L40S / A6000)</option>
+          <option value="80">80+ GB (A100 / H100)</option>
+        </select>
+        <span class="sub" id="gpu-meta">Loading live feed…</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>GPU</th>
+              <th class="num">VRAM</th>
+              <th class="num">$/hr</th>
+              <th class="num">$/VRAM GB</th>
+              <th>Tier</th>
+              <th>Deploy</th>
+            </tr>
+          </thead>
+          <tbody id="gpu-rows">
+            <tr><td colspan="7">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin: 10px 0 0; font-size: 0.8rem;">
+        Prices from <a href="https://paraloncloud.com/pricing" target="_blank" rel="noopener">ParalonCloud</a> are linked directly to each offer URL.
+        RunPod links include referral code <code>qyhj6rft</code> at zero extra cost.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Self-Host GPU vs OpenRouter API Break-Even</h2>
+      <div class="calc-grid">
+        <label>Open-weight model (non-batch)
+          <select id="model-select"><option>Loading models…</option></select>
+        </label>
+        <label>Monthly volume (million tokens)
+          <input id="volume-input" type="number" min="1" step="10" value="100" />
+        </label>
+        <label>Dedicated GPU rate ($/hr)
+          <input id="gpu-hr-input" type="number" min="0.05" step="0.05" value="0.34" />
+        </label>
+      </div>
+      <div class="result" id="calc-result">
+        <div>Calculating from live feeds…</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Free OpenRouter Models ($0 / 1M tokens)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model ID</th>
+              <th class="num">Context</th>
+              <th>Open-Weight</th>
+            </tr>
+          </thead>
+          <tbody id="free-rows">
+            <tr><td colspan="3">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Use Automatically Inside Claude Desktop / Cursor (Zero Clone)</h2>
+      <p class="sub">Both servers are published in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=Mattooo-9" target="_blank" rel="noopener">Official MCP Registry</a> and on GHCR so your AI assistant can check live prices directly:</p>
+      <pre><code>{
+  "mcpServers": {
+    "gpu-price-radar": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/mattooo-9/gpu-price-radar-mcp:1.0.1"]
+    },
+    "ai-model-price-radar": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/mattooo-9/ai-model-price-radar-mcp:1.0.1"]
+    }
+  }
+}</code></pre>
+    </section>
+
+    <footer>
+      Source: <a href="https://github.com/Mattooo-9/gpu-price-radar-mcp">gpu-price-radar-mcp</a> ·
+      <a href="https://github.com/Mattooo-9/ai-model-price-radar-mcp">ai-model-price-radar-mcp</a> ·
+      Raw JSON feeds:
+      <a href="https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json">live_prices.json</a> /
+      <a href="https://raw.githubusercontent.com/Mattooo-9/ai-model-price-radar-mcp/main/data/live_models.json">live_models.json</a>.
+      <br />Affiliate disclosure: RunPod links may include a maintainer referral parameter (<code>ref=qyhj6rft</code>) at no extra cost.
+    </footer>
+  </div>
+
+  <script>
+    const GPU_FEED = "https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json";
+    const MODEL_FEED = "https://raw.githubusercontent.com/Mattooo-9/ai-model-price-radar-mcp/main/data/live_models.json";
+    const RUNPOD_REF = "https://runpod.io?ref=qyhj6rft";
+
+    let allOffers = [];
+    let allModels = [];
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function renderGpus() {
+      const q = document.getElementById("gpu-search").value.trim().toLowerCase();
+      const prov = document.getElementById("provider-filter").value;
+      const minVram = Number(document.getElementById("vram-filter").value || 0);
+      const filtered = allOffers.filter((o) => {
+        if (prov && o.provider !== prov) return false;
+        if (Number(o.vram_gb || 0) < minVram) return false;
+        if (q && !String(o.gpu_name).toLowerCase().includes(q) && !String(o.gpu_id).toLowerCase().includes(q)) return false;
+        return true;
+      }).slice(0, 35);
+
+      document.getElementById("gpu-meta").textContent = `Showing ${filtered.length} of ${allOffers.length} offers`;
+      const tbody = document.getElementById("gpu-rows");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7">No matching GPU offers.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((o) => {
+        const vp = o.price_per_vram_gb != null ? `$${Number(o.price_per_vram_gb).toFixed(4)}` : "-";
+        return `<tr>
+          <td>${esc(o.provider)}</td>
+          <td><strong>${esc(o.gpu_name)}</strong></td>
+          <td class="num">${Number(o.vram_gb || 0)} GB</td>
+          <td class="num">$${Number(o.price_per_hr).toFixed(3)}</td>
+          <td class="num">${vp}</td>
+          <td>${esc(o.tier)}</td>
+          <td><a class="btn" href="${esc(o.deploy_url)}" target="_blank" rel="noopener">Deploy</a></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderCalc() {
+      const sel = document.getElementById("model-select");
+      const m = allModels.find((x) => x.id === sel.value);
+      const vol = Math.max(1, Number(document.getElementById("volume-input").value || 100));
+      const gpuHr = Math.max(0.05, Number(document.getElementById("gpu-hr-input").value || 0.34));
+      const out = document.getElementById("calc-result");
+      if (!m) { out.innerHTML = "<div>Select a model to calculate.</div>"; return; }
+      const apiMonthly = Number(m.blended_per_1m_usd) * vol;
+      const gpuMonthly = gpuHr * 730;
+      const verdict = gpuMonthly < apiMonthly
+        ? `Self-hosting saves ~$${(apiMonthly - gpuMonthly).toFixed(0)}/mo`
+        : `API is cheaper by ~$${(gpuMonthly - apiMonthly).toFixed(0)}/mo`;
+      out.innerHTML = `
+        <div>
+          <strong>${verdict}</strong><br />
+          <span class="sub">API (${esc(m.id)}, $${Number(m.blended_per_1m_usd).toFixed(4)}/1M blended): ~$${apiMonthly.toFixed(2)}/mo · 24/7 GPU ($${gpuHr.toFixed(2)}/hr): ~$${gpuMonthly.toFixed(2)}/mo</span>
+        </div>
+        <a class="btn" href="${RUNPOD_REF}" target="_blank" rel="noopener">Launch on RunPod</a>
+      `;
+    }
+
+    async function load() {
+      try {
+        const [gr, mr] = await Promise.all([fetch(GPU_FEED), fetch(MODEL_FEED)]);
+        const g = await gr.json();
+        const m = await mr.json();
+        allOffers = g.offers || [];
+        allModels = m.models || [];
+        document.getElementById("gpu-count").textContent = g.count || allOffers.length;
+        document.getElementById("model-count").textContent = `${m.count || allModels.length} (${m.free_count || 0} free)`;
+        document.getElementById("updated-at").textContent = g.updated_utc || m.updated_utc || "-";
+
+        const cheapest4090 = allOffers.find((o) => o.provider === "RunPod" && String(o.gpu_name).includes("4090"));
+        if (cheapest4090) document.getElementById("gpu-hr-input").value = Number(cheapest4090.price_per_hr).toFixed(2);
+
+        const openPaid = allModels.filter((x) => !x.is_free && x.is_open_weight && !x.id.endsWith(":batch") && !x.id.endsWith(":tee"))
+          .sort((a, b) => b.blended_per_1m_usd - a.blended_per_1m_usd);
+        const sel = document.getElementById("model-select");
+        sel.innerHTML = openPaid.slice(0, 60).map((x) =>
+          `<option value="${esc(x.id)}">${esc(x.id)} ($${Number(x.blended_per_1m_usd).toFixed(3)}/1M)</option>`
+        ).join("");
+
+        const freeModels = allModels.filter((x) => x.is_free)
+          .sort((a, b) => (b.context_length || 0) - (a.context_length || 0));
+        document.getElementById("free-rows").innerHTML = freeModels.map((x) => `<tr>
+          <td><code>${esc(x.id)}</code></td>
+          <td class="num">${Number(x.context_length || 0).toLocaleString()}</td>
+          <td>${x.is_open_weight ? "Yes" : "No"}</td>
+        </tr>`).join("");
+
+        renderGpus();
+        renderCalc();
+      } catch (err) {
+        document.getElementById("gpu-meta").textContent = "Failed to load live feed: " + err.message;
+      }
+    }
+
+    document.getElementById("gpu-search").addEventListener("input", renderGpus);
+    document.getElementById("provider-filter").addEventListener("change", renderGpus);
+    document.getElementById("vram-filter").addEventListener("change", renderGpus);
+    document.getElementById("model-select").addEventListener("change", renderCalc);
+    document.getElementById("volume-input").addEventListener("input", renderCalc);
+    document.getElementById("gpu-hr-input").addEventListener("input", renderCalc);
+    load();
+  </script>
+</body>
+</html>

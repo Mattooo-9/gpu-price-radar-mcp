@@ -1,0 +1,37 @@
+name: build-runpod-template
+
+on:
+  push:
+    paths:
+      - "templates/comfyui-wan-flux/**"
+      - ".github/workflows/build-runpod-template.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/mattooo-9/comfyui-fastboot
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push RunPod fast-boot ComfyUI image
+        uses: docker/build-push-action@v6
+        with:
+          context: templates/comfyui-wan-flux
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
