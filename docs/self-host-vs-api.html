@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-Host Open-Weight LLMs vs OpenRouter API Break-Even — Live Cloud GPU & AI Price Radar</title>
+  <meta name="description" content="Live token-volume break-even calculator table comparing OpenRouter blended API costs against 24/7 dedicated cloud GPU rental." />
+  <link rel="canonical" href="https://mattooo-9.github.io/gpu-price-radar-mcp/self-host-vs-api.html" />
+  <meta property="og:title" content="Self-Host Open-Weight LLMs vs OpenRouter API Break-Even" />
+  <meta property="og:description" content="Live token-volume break-even calculator table comparing OpenRouter blended API costs against 24/7 dedicated cloud GPU rental." />
+  <meta property="og:url" content="https://mattooo-9.github.io/gpu-price-radar-mcp/self-host-vs-api.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Self-Host Open-Weight LLMs vs OpenRouter API Break-Even", "description": "Live token-volume break-even calculator table comparing OpenRouter blended API costs against 24/7 dedicated cloud GPU rental.", "url": "https://mattooo-9.github.io/gpu-price-radar-mcp/self-host-vs-api.html", "dateModified": "2026-12-27 22:19 UTC"}</script>
+  <style>
+:root{--bg:#0b0e14;--surface:#121722;--surface-2:#182030;--border:#253047;--text:#e8edf5;--muted:#93a1b8;--accent:#5eead4;--accent-2:#60a5fa}
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#162238,var(--bg) 55%);color:var(--text);line-height:1.5}
+a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 56px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.82rem;color:var(--muted)}
+.card{background:rgba(18,23,34,.92);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(37,48,71,.7);white-space:nowrap}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase}.num{text-align:right;font-variant-numeric:tabular-nums}
+.btn{background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;font-weight:600;padding:6px 12px;border-radius:7px;font-size:.84rem;display:inline-block}
+.sub{color:var(--muted);font-size:.9rem}h1{margin:0 0 6px;font-size:clamp(1.45rem,3vw,2rem)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Self-Host Open-Weight LLMs vs OpenRouter API Break-Even</h1>
+    <p class="sub">Live token-volume break-even calculator table comparing OpenRouter blended API costs against 24/7 dedicated cloud GPU rental. · Updated <strong>2026-12-27 22:19 UTC</strong></p>
+    <nav class="nav" aria-label="Price radar pages"><a class="pill" href="./">All GPUs</a><a class="pill" href="rtx-4090.html">RTX 4090</a><a class="pill" href="rtx-5090.html">RTX 5090</a><a class="pill" href="a100.html">A100</a><a class="pill" href="h100.html">H100</a><a class="pill" href="h200.html">H200</a><a class="pill" href="comfyui-ltx-cloud.html">ComfyUI / LTX-2.5</a><a class="pill" href="self-host-vs-api.html" style="color:#5eead4;font-weight:600">Self-Host vs API</a><a class="pill" href="free-llm-api.html">Free LLM API ($0)</a></nav>
+    <section class="card"><p class="sub">Reference dedicated 24/7 GPU: <strong>RunPod RTX A5000 ($0.160/hr)</strong> &rarr; ~<strong>$117/mo</strong> (730 hrs). Above the break-even volume below, dedicated GPU hosting costs less than pay-per-token API (assuming hardware fits the model weights/quant).</p><div class="table-wrap"><table><thead><tr><th>Open-Weight Model</th><th class="num">Blended $/1M</th><th class="num">24/7 GPU Est.</th><th class="num">Break-Even Volume</th></tr></thead><tbody>
+<tr><td><code>qwen/qwen3.8-max-prime</code></td><td class="num">$6.0000</td><td class="num">$117/mo</td><td class="num"><strong>19M</strong> tok/mo</td></tr>
+<tr><td><code>cohere/command-r-plus-08-2024</code></td><td class="num">$4.3750</td><td class="num">$117/mo</td><td class="num"><strong>27M</strong> tok/mo</td></tr>
+<tr><td><code>moonshotai/kimi-k3</code></td><td class="num">$4.1190</td><td class="num">$117/mo</td><td class="num"><strong>28M</strong> tok/mo</td></tr>
+<tr><td><code>~moonshotai/kimi-latest</code></td><td class="num">$4.1190</td><td class="num">$117/mo</td><td class="num"><strong>28M</strong> tok/mo</td></tr>
+<tr><td><code>z-ai/glm-5.1</code></td><td class="num">$3.0125</td><td class="num">$117/mo</td><td class="num"><strong>39M</strong> tok/mo</td></tr>
+<tr><td><code>qwen/qwen3.8-2.4t-a95b</code></td><td class="num">$3.0000</td><td class="num">$117/mo</td><td class="num"><strong>39M</strong> tok/mo</td></tr>
+<tr><td><code>qwen/qwen3.8-max-0902</code></td><td class="num">$3.0000</td><td class="num">$117/mo</td><td class="num"><strong>39M</strong> tok/mo</td></tr>
+<tr><td><code>mistralai/mistral-medium-3-5</code></td><td class="num">$3.0000</td><td class="num">$117/mo</td><td class="num"><strong>39M</strong> tok/mo</td></tr>
+<tr><td><code>mistralai/pixtral-large-2502</code></td><td class="num">$3.0000</td><td class="num">$117/mo</td><td class="num"><strong>39M</strong> tok/mo</td></tr>
+<tr><td><code>z-ai/glm-5.3-prime</code></td><td class="num">$2.5800</td><td class="num">$117/mo</td><td class="num"><strong>45M</strong> tok/mo</td></tr>
+<tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td class="num">$2.2250</td><td class="num">$117/mo</td><td class="num"><strong>52M</strong> tok/mo</td></tr>
+<tr><td><code>~moonshotai/kimi-pro-latest</code></td><td class="num">$2.2250</td><td class="num">$117/mo</td><td class="num"><strong>52M</strong> tok/mo</td></tr>
+<tr><td><code>qwen/qwen3.7-max</code></td><td class="num">$2.2125</td><td class="num">$117/mo</td><td class="num"><strong>53M</strong> tok/mo</td></tr>
+<tr><td><code>z-ai/glm-5.4</code></td><td class="num">$2.1500</td><td class="num">$117/mo</td><td class="num"><strong>54M</strong> tok/mo</td></tr>
+<tr><td><code>~z-ai/glm-latest</code></td><td class="num">$2.1500</td><td class="num">$117/mo</td><td class="num"><strong>54M</strong> tok/mo</td></tr>
+<tr><td><code>qwen/qwen4-max</code></td><td class="num">$2.1375</td><td class="num">$117/mo</td><td class="num"><strong>55M</strong> tok/mo</td></tr>
+<tr><td><code>meta/muse-spark-open</code></td><td class="num">$2.0000</td><td class="num">$117/mo</td><td class="num"><strong>58M</strong> tok/mo</td></tr>
+<tr><td><code>deepseek/deepseek-v4-pro-0813</code></td><td class="num">$1.9800</td><td class="num">$117/mo</td><td class="num"><strong>59M</strong> tok/mo</td></tr>
+</tbody></table></div><p class="sub" style="margin-top:12px">Note: large 500B+ MoE models require multi-GPU / 80–141 GB VRAM nodes (<a href="h100.html">H100</a> / <a href="h200.html">H200</a>), not a single 24 GB card. <a class="btn" href="https://runpod.io?ref=qyhj6rft" target="_blank" rel="noopener">Launch GPU on RunPod</a></p></section>
+    <p class="sub" style="font-size:.8rem">
+      Auto-updated every 6 hours via GitHub Actions. Prices from <a href="https://paraloncloud.com/pricing" target="_blank" rel="noopener">ParalonCloud</a> link directly to each offer.
+      Affiliate disclosure: RunPod links include referral code <code>qyhj6rft</code> at zero extra cost.
+      · <a href="https://github.com/Mattooo-9/gpu-price-radar-mcp">GitHub</a> · <a href="https://registry.modelcontextprotocol.io/v0/servers?search=Mattooo-9">Official MCP Registry</a>
+    </p>
+  </div>
+</body>
+</html>

@@ -54,6 +54,8 @@ def _nav_html(active: str) -> str:
         ("a100.html", "A100"),
         ("h100.html", "H100"),
         ("h200.html", "H200"),
+        ("comfyui-ltx-cloud.html", "ComfyUI / LTX-2.5"),
+        ("self-host-vs-api.html", "Self-Host vs API"),
         ("free-llm-api.html", "Free LLM API ($0)"),
     ]
     links = []
@@ -160,6 +162,36 @@ def _write_seo_pages(snap: dict) -> list[str]:
         (DOCS_DIR / slug).write_text(_page_shell(slug, title, desc, body, updated_utc), encoding="utf-8")
         generated.append(f"{BASE_URL}/{slug}")
 
+    # Workflow-intent landing page: ComfyUI / LTX-2.5 / Wan 2.2 / FLUX.1 (>= 24 GB VRAM)
+    v24 = filter_offers(snap["offers"], min_vram_gb=24, limit=20)
+    comfy_body = (
+        '<section class="card">'
+        '<h2>VRAM Guide (Dec 2026 Open-Weights Video & Image)</h2>'
+        '<ul class="sub">'
+        '<li><strong>24 GB (RTX 4090 / RTX 3090):</strong> FLUX.1 fp8, Wan 2.2 fp8, LTX-2.5 quantized.</li>'
+        '<li><strong>32 GB (RTX 5090):</strong> Faster Blackwell inference for LTX-2.5 & high-res FLUX workflows.</li>'
+        '<li><strong>48–80+ GB (A6000 / L40S / A100 / H100):</strong> Native full-precision video batches & fast multi-LoRA pipelines.</li>'
+        '</ul>'
+        '<p class="sub">Pre-built RunPod container image (auto-built via GitHub Actions, persistent <code>/workspace</code>, official <code>Comfy-Org/ComfyUI-Manager</code>): '
+        '<code>ghcr.io/mattooo-9/comfyui-fastboot:latest</code></p>'
+        '<div class="table-wrap"><table><thead><tr>'
+        '<th>Provider</th><th>GPU</th><th class="num">VRAM</th><th class="num">$/hr</th>'
+        '<th class="num">$/VRAM GB</th><th>Tier</th><th>Deploy</th>'
+        f'</tr></thead><tbody>\n{_gpu_rows_html(v24)}\n</tbody></table></div>'
+        '</section>'
+    )
+    (DOCS_DIR / "comfyui-ltx-cloud.html").write_text(
+        _page_shell(
+            "comfyui-ltx-cloud.html",
+            "Best Cloud GPUs for ComfyUI, LTX-2.5, Wan 2.2 & FLUX.1",
+            "Live 24+ GB VRAM cloud GPU prices (RTX 4090, RTX 5090, A6000, L40S, A100, H100) for ComfyUI video and image generation.",
+            comfy_body,
+            updated_utc,
+        ),
+        encoding="utf-8",
+    )
+    generated.append(f"{BASE_URL}/comfyui-ltx-cloud.html")
+
     model_snap = _fetch_models_safe()
     if model_snap and model_snap.get("models"):
         free_rows = sorted(
@@ -171,6 +203,52 @@ def _write_seo_pages(snap: dict) -> list[str]:
             if not m.get("is_free") and m.get("is_open_weight") and (m.get("context_length") or 0) >= 32000
             and not str(m.get("id", "")).endswith((":batch", ":tee"))
         ][:20]
+
+        # Break-even table vs cheapest live RunPod 24 GB GPU
+        rp24 = [o for o in snap["offers"] if o.get("provider") == "RunPod" and int(o.get("vram_gb") or 0) >= 24]
+        ref_gpu = min(rp24, key=lambda x: float(x["price_per_hr"])) if rp24 else (v24[0] if v24 else None)
+        gpu_hr = float(ref_gpu["price_per_hr"]) if ref_gpu else 0.34
+        gpu_label = f"{ref_gpu['provider']} {ref_gpu['gpu_name']} (${gpu_hr:.3f}/hr)" if ref_gpu else f"24 GB GPU (${gpu_hr:.2f}/hr)"
+        gpu_monthly = gpu_hr * 730
+
+        flagships = [
+            m for m in model_snap["models"]
+            if not m.get("is_free") and m.get("is_open_weight")
+            and not str(m.get("id", "")).endswith((":batch", ":tee"))
+            and float(m.get("blended_per_1m_usd") or 0) > 0
+        ]
+        # Pick representative mix: top 10 most popular/higher-cost open-weight + 10 mid-tier
+        flagships.sort(key=lambda x: -float(x["blended_per_1m_usd"]))
+        be_models = flagships[:18]
+        be_html = "\n".join(
+            f'<tr><td><code>{html.escape(str(m["id"]))}</code></td>'
+            f'<td class="num">${float(m["blended_per_1m_usd"]):.4f}</td>'
+            f'<td class="num">${gpu_monthly:,.0f}/mo</td>'
+            f'<td class="num"><strong>{gpu_monthly / float(m["blended_per_1m_usd"]):,.0f}M</strong> tok/mo</td></tr>'
+            for m in be_models
+        )
+        be_body = (
+            f'<section class="card">'
+            f'<p class="sub">Reference dedicated 24/7 GPU: <strong>{html.escape(gpu_label)}</strong> &rarr; ~<strong>${gpu_monthly:,.0f}/mo</strong> (730 hrs). '
+            f'Above the break-even volume below, dedicated GPU hosting costs less than pay-per-token API (assuming hardware fits the model weights/quant).</p>'
+            '<div class="table-wrap"><table><thead><tr>'
+            '<th>Open-Weight Model</th><th class="num">Blended $/1M</th><th class="num">24/7 GPU Est.</th><th class="num">Break-Even Volume</th>'
+            f'</tr></thead><tbody>\n{be_html}\n</tbody></table></div>'
+            f'<p class="sub" style="margin-top:12px">Note: large 500B+ MoE models require multi-GPU / 80–141 GB VRAM nodes (<a href="h100.html">H100</a> / <a href="h200.html">H200</a>), not a single 24 GB card. '
+            f'<a class="btn" href="{RUNPOD_REF_URL}" target="_blank" rel="noopener">Launch GPU on RunPod</a></p>'
+            '</section>'
+        )
+        (DOCS_DIR / "self-host-vs-api.html").write_text(
+            _page_shell(
+                "self-host-vs-api.html",
+                "Self-Host Open-Weight LLMs vs OpenRouter API Break-Even",
+                "Live token-volume break-even calculator table comparing OpenRouter blended API costs against 24/7 dedicated cloud GPU rental.",
+                be_body,
+                str(model_snap.get("updated_utc") or updated_utc),
+            ),
+            encoding="utf-8",
+        )
+        generated.append(f"{BASE_URL}/self-host-vs-api.html")
 
         free_html = "\n".join(
             f'<tr><td><code>{html.escape(str(m["id"]))}</code></td>'
@@ -209,6 +287,8 @@ def _write_seo_pages(snap: dict) -> list[str]:
         generated.append(f"{BASE_URL}/free-llm-api.html")
     elif (DOCS_DIR / "free-llm-api.html").exists():
         generated.append(f"{BASE_URL}/free-llm-api.html")
+        if (DOCS_DIR / "self-host-vs-api.html").exists():
+            generated.append(f"{BASE_URL}/self-host-vs-api.html")
 
     return generated
 
