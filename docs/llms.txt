@@ -1,0 +1,20 @@
+# Live Cloud GPU & AI Model Price Radar
+
+> Keyless live cloud GPU hourly pricing (Runpod, Vast.ai, ParalonCloud) and OpenRouter LLM API pricing + self-host break-even calculator, auto-updated every 6 hours via GitHub Actions.
+
+## Live Web App & Data Feeds
+- Web comparator & break-even calculator: https://mattooo-9.github.io/gpu-price-radar-mcp/
+- Live GPU offers JSON (updated every 6h): https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json
+- Live OpenRouter LLM models JSON (updated every 6h): https://raw.githubusercontent.com/Mattooo-9/ai-model-price-radar-mcp/main/data/live_models.json
+
+## MCP Servers (Official MCP Registry v1.0.1, Glama-rated B, MIT)
+- GPU Price Radar (`io.github.Mattooo-9/gpu-price-radar-mcp`): https://github.com/Mattooo-9/gpu-price-radar-mcp
+  - Glama listing: https://glama.ai/mcp/servers/Mattooo-9/gpu-price-radar-mcp
+  - Tools: `get_cheapest_gpu`, `get_recommended_template` (`wan-video`, `ltx-2.5`, `flux`, `vllm-qwen`)
+- AI Model Price Radar (`io.github.Mattooo-9/ai-model-price-radar-mcp`): https://github.com/Mattooo-9/ai-model-price-radar-mcp
+  - Glama listing: https://glama.ai/mcp/servers/Mattooo-9/ai-model-price-radar-mcp
+  - Tools: `get_free_models`, `get_cheapest_models`, `compare_selfhost_vs_api`
+
+## Quick Deploy Links
+- Deploy on Runpod (referral link, supports maintenance at zero extra cost): https://runpod.io?ref=qyhj6rft
+- Prebuilt Runpod ComfyUI template image (GHCR): `ghcr.io/mattooo-9/comfyui-fastboot:latest`
