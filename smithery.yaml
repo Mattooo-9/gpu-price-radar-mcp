@@ -8,7 +8,7 @@ startCommand:
         description: Optional RunPod referral code appended to deploy links.
       vastApiKey:
         type: string
-        description: Optional Vast.ai API key to include Vast.ai live offers.
+        description: Optional Vast.ai API key (Vast.ai live offers also work without a key).
       vastRefUrl:
         type: string
         description: Optional Vast.ai referral URL.

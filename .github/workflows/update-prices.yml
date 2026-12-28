@@ -24,12 +24,12 @@ jobs:
         run: python update_readme.py
       - name: Commit updated prices if changed
         run: |
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard data/ docs/)" ]; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md data/live_prices.json docs/index.html docs/sitemap.xml
+          git add README.md data/live_prices.json docs/
           git commit -m "chore: update live GPU prices [skip ci]"
           git push

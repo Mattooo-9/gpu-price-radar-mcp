@@ -16,9 +16,9 @@ else
   cd "$COMFY_DIR"
 fi
 
-# Install ComfyUI Manager once for 1-click custom nodes (Wan/FLUX/ControlNet)
+# Install ComfyUI Manager once for 1-click custom nodes (LTX-2.5/Wan/FLUX/ControlNet)
 if [ ! -d "$COMFY_DIR/custom_nodes/ComfyUI-Manager" ]; then
-  git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Manager.git "$COMFY_DIR/custom_nodes/ComfyUI-Manager"
+  git clone --depth 1 https://github.com/Comfy-Org/ComfyUI-Manager.git "$COMFY_DIR/custom_nodes/ComfyUI-Manager"
 fi
 
 # Optional single-URL model download (e.g., direct HuggingFace fp8 weights)
