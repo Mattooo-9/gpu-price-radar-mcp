@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+import html
 import pathlib
 from gpu_radar import filter_offers, format_markdown_table, refresh_prices
 
 ROOT = pathlib.Path(__file__).parent
 README = ROOT / "README.md"
+DOCS_INDEX = ROOT / "docs" / "index.html"
+SITEMAP = ROOT / "docs" / "sitemap.xml"
 START = "<!-- LIVE_PRICES_START -->"
 END = "<!-- LIVE_PRICES_END -->"
+HTML_START = "<!-- STATIC_GPU_ROWS_START -->"
+HTML_END = "<!-- STATIC_GPU_ROWS_END -->"
 
 
 def select_featured(offers: list[dict]) -> list[dict]:
@@ -65,6 +70,37 @@ def main() -> None:
         updated = text.rstrip() + "\n\n## Live GPU Prices\n\n" + block + "\n"
 
     README.write_text(updated, encoding="utf-8")
+
+    if DOCS_INDEX.exists():
+        html_text = DOCS_INDEX.read_text(encoding="utf-8")
+        if HTML_START in html_text and HTML_END in html_text:
+            rows_html = []
+            for o in featured:
+                vp = f"${o['price_per_vram_gb']:.4f}" if o.get("price_per_vram_gb") is not None else "-"
+                rows_html.append(
+                    "            <tr>"
+                    f"<td>{html.escape(str(o.get('provider', '')))}</td>"
+                    f"<td><strong>{html.escape(str(o.get('gpu_name', '')))}</strong></td>"
+                    f'<td class="num">{int(o.get("vram_gb") or 0)} GB</td>'
+                    f'<td class="num">${float(o["price_per_hr"]):.3f}</td>'
+                    f'<td class="num">{vp}</td>'
+                    f"<td>{html.escape(str(o.get('tier', '')))}</td>"
+                    f'<td><a class="btn" href="{html.escape(str(o.get("deploy_url", "#")), quote=True)}" target="_blank" rel="noopener">Deploy</a></td>'
+                    "</tr>"
+                )
+            pre_h, rest_h = html_text.split(HTML_START, 1)
+            _, post_h = rest_h.split(HTML_END, 1)
+            html_updated = f"{pre_h}{HTML_START}\n" + "\n".join(rows_html) + f"\n            {HTML_END}{post_h}"
+            DOCS_INDEX.write_text(html_updated, encoding="utf-8")
+
+    if SITEMAP.exists():
+        iso_date = snap["updated_utc"].split(" ")[0]
+        sm_text = SITEMAP.read_text(encoding="utf-8")
+        if "<lastmod>" in sm_text and "</lastmod>" in sm_text:
+            p1, r1 = sm_text.split("<lastmod>", 1)
+            _, p2 = r1.split("</lastmod>", 1)
+            SITEMAP.write_text(f"{p1}<lastmod>{iso_date}</lastmod>{p2}", encoding="utf-8")
+
     print(f"README_UPDATED featured={len(featured)} total={snap['count']} at={snap['updated_utc']}")
 
 
