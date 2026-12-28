@@ -1,7 +1,7 @@
 {
-  "updated_at": 1798433091,
-  "updated_utc": "2026-12-28 04:44 UTC",
-  "count": 80,
+  "updated_at": 1798433818,
+  "updated_utc": "2026-12-28 04:56 UTC",
+  "count": 81,
   "errors": [],
   "offers": [
     {
@@ -18,25 +18,37 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "30247109",
-      "gpu_name": "RTX 4070S Ti",
-      "vram_gb": 16,
-      "price_per_hr": 0.0689,
-      "price_per_vram_gb": 0.00431,
+      "gpu_id": "64022323",
+      "gpu_name": "RTX A4000",
+      "vram_gb": 15,
+      "price_per_hr": 0.0775,
+      "price_per_vram_gb": 0.00517,
       "tier": "community",
-      "reliability": 0.9945607,
+      "reliability": 0.9864675,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "19935240",
-      "gpu_name": "RTX A4000",
-      "vram_gb": 16,
-      "price_per_hr": 0.0729,
-      "price_per_vram_gb": 0.00456,
+      "gpu_id": "51885376",
+      "gpu_name": "RTX 3080 Ti",
+      "vram_gb": 12,
+      "price_per_hr": 0.0948,
+      "price_per_vram_gb": 0.0079,
       "tier": "community",
-      "reliability": 0.9963857,
+      "reliability": 0.9834281,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
+      "provider": "Vast.ai",
+      "gpu_id": "60753131",
+      "gpu_name": "RTX 4070S",
+      "vram_gb": 12,
+      "price_per_hr": 0.0975,
+      "price_per_vram_gb": 0.00812,
+      "tier": "community",
+      "reliability": 0.9859037,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -49,6 +61,18 @@
       "price_per_vram_gb": 0.00653,
       "tier": "community",
       "reliability": 0.99638,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
+      "provider": "Vast.ai",
+      "gpu_id": "60862916",
+      "gpu_name": "RTX 5070",
+      "vram_gb": 12,
+      "price_per_hr": 0.1222,
+      "price_per_vram_gb": 0.01019,
+      "tier": "community",
+      "reliability": 0.9979473,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -77,6 +101,18 @@
       "community_price": 0.16,
       "verified": false,
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
+    },
+    {
+      "provider": "Vast.ai",
+      "gpu_id": "66043832",
+      "gpu_name": "RTX 5070 Ti",
+      "vram_gb": 16,
+      "price_per_hr": 0.1622,
+      "price_per_vram_gb": 0.01014,
+      "tier": "community",
+      "reliability": 0.9962026,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "RunPod",
@@ -157,13 +193,13 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "63350484",
+      "gpu_id": "63262692",
       "gpu_name": "RTX 5080",
       "vram_gb": 16,
       "price_per_hr": 0.1963,
       "price_per_vram_gb": 0.01227,
       "tier": "community",
-      "reliability": 0.9940826,
+      "reliability": 0.9758613,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -179,18 +215,6 @@
       "community_price": 0.2,
       "verified": false,
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "36392542",
-      "gpu_name": "RTX 5070 Ti",
-      "vram_gb": 16,
-      "price_per_hr": 0.2022,
-      "price_per_vram_gb": 0.01264,
-      "tier": "community",
-      "reliability": 0.9994704,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "RunPod",
@@ -256,7 +280,7 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "44155836",
+      "gpu_id": "44155834",
       "gpu_name": "A100 PCIE",
       "vram_gb": 40,
       "price_per_hr": 0.2681,
@@ -307,13 +331,13 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "66435182",
-      "gpu_name": "RTX PRO 4500",
-      "vram_gb": 32,
-      "price_per_hr": 0.3145,
-      "price_per_vram_gb": 0.00983,
+      "gpu_id": "67539760",
+      "gpu_name": "RTX 4090",
+      "vram_gb": 24,
+      "price_per_hr": 0.2978,
+      "price_per_vram_gb": 0.01241,
       "tier": "community",
-      "reliability": 0.9910597,
+      "reliability": 0.989122,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -357,6 +381,18 @@
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
     },
     {
+      "provider": "Vast.ai",
+      "gpu_id": "65401957",
+      "gpu_name": "GB10",
+      "vram_gb": 119,
+      "price_per_hr": 0.3496,
+      "price_per_vram_gb": 0.00294,
+      "tier": "community",
+      "reliability": 0.9875014,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
       "provider": "RunPod",
       "gpu_id": "NVIDIA A40",
       "gpu_name": "A40",
@@ -368,6 +404,18 @@
       "community_price": 0.35,
       "verified": false,
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
+    },
+    {
+      "provider": "Vast.ai",
+      "gpu_id": "67605132",
+      "gpu_name": "RTX PRO 4500",
+      "vram_gb": 32,
+      "price_per_hr": 0.363,
+      "price_per_vram_gb": 0.01134,
+      "tier": "community",
+      "reliability": 0.9961677,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "RunPod",
@@ -384,61 +432,25 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "66716622",
-      "gpu_name": "GB10",
-      "vram_gb": 119,
-      "price_per_hr": 0.4009,
-      "price_per_vram_gb": 0.00337,
-      "tier": "community",
-      "reliability": 0.9813144,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "45669157",
+      "gpu_id": "49024357",
       "gpu_name": "RTX 5090",
       "vram_gb": 32,
       "price_per_hr": 0.4015,
       "price_per_vram_gb": 0.01255,
       "tier": "community",
-      "reliability": 0.9984309,
+      "reliability": 0.998541,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "64746633",
+      "gpu_id": "62909108",
       "gpu_name": "CMP 170HX",
       "vram_gb": 64,
-      "price_per_hr": 0.4015,
-      "price_per_vram_gb": 0.00627,
+      "price_per_hr": 0.4044,
+      "price_per_vram_gb": 0.00632,
       "tier": "community",
-      "reliability": 0.9913575,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "61212483",
-      "gpu_name": "RTX 4090",
-      "vram_gb": 24,
-      "price_per_hr": 0.4111,
-      "price_per_vram_gb": 0.01713,
-      "tier": "community",
-      "reliability": 0.9931555,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "68442206",
-      "gpu_name": "A100 SXM4",
-      "vram_gb": 40,
-      "price_per_hr": 0.4148,
-      "price_per_vram_gb": 0.01037,
-      "tier": "community",
-      "reliability": 0.9950602,
+      "reliability": 0.9843777,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -454,18 +466,6 @@
       "community_price": 0.44,
       "verified": false,
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "68170158",
-      "gpu_name": "RTX 6000Ada",
-      "vram_gb": 48,
-      "price_per_hr": 0.443,
-      "price_per_vram_gb": 0.00923,
-      "tier": "community",
-      "reliability": 0.9910248,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "Vast.ai",
@@ -584,6 +584,18 @@
       "deploy_url": "https://runpod.io?ref=qyhj6rft"
     },
     {
+      "provider": "Vast.ai",
+      "gpu_id": "67656042",
+      "gpu_name": "RTX 6000Ada",
+      "vram_gb": 48,
+      "price_per_hr": 0.5393,
+      "price_per_vram_gb": 0.01123,
+      "tier": "community",
+      "reliability": 0.9987421,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
       "provider": "ParalonCloud",
       "gpu_id": "RTX 5090",
       "gpu_name": "RTX 5090",
@@ -596,37 +608,37 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "54907408",
-      "gpu_name": "RTX 4090D",
-      "vram_gb": 48,
-      "price_per_hr": 0.6563,
-      "price_per_vram_gb": 0.01367,
+      "gpu_id": "65071696",
+      "gpu_name": "RTX PRO 5000",
+      "vram_gb": 72,
+      "price_per_hr": 0.5941,
+      "price_per_vram_gb": 0.00825,
       "tier": "community",
-      "reliability": 0.9956609,
+      "reliability": 0.9851863,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "54023259",
+      "gpu_id": "68376800",
+      "gpu_name": "A100 SXM4",
+      "vram_gb": 80,
+      "price_per_hr": 0.6696,
+      "price_per_vram_gb": 0.00837,
+      "tier": "community",
+      "reliability": 0.9511751,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
+      "provider": "Vast.ai",
+      "gpu_id": "59587381",
       "gpu_name": "RTX 5880Ada",
       "vram_gb": 48,
       "price_per_hr": 0.6704,
       "price_per_vram_gb": 0.01397,
       "tier": "community",
-      "reliability": 0.9979642,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "59184319",
-      "gpu_name": "RTX PRO 5000",
-      "vram_gb": 48,
-      "price_per_hr": 0.6833,
-      "price_per_vram_gb": 0.01423,
-      "tier": "community",
-      "reliability": 0.9960882,
+      "reliability": 0.9932882,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -745,6 +757,18 @@
       "deploy_url": "https://paraloncloud.com/rent/browse?gpu=RTX+PRO+6000+Blackwell+Workstation+Edition&gpus=1&kind=spot"
     },
     {
+      "provider": "Vast.ai",
+      "gpu_id": "66241052",
+      "gpu_name": "RTX PRO 6000 Max-Q",
+      "vram_gb": 96,
+      "price_per_hr": 1.1378,
+      "price_per_vram_gb": 0.01185,
+      "tier": "community",
+      "reliability": 0.9919955,
+      "verified": false,
+      "deploy_url": "https://cloud.vast.ai/create/"
+    },
+    {
       "provider": "RunPod",
       "gpu_id": "NVIDIA A100 80GB PCIe",
       "gpu_name": "A100 PCIe",
@@ -759,7 +783,7 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "68094501",
+      "gpu_id": "68094499",
       "gpu_name": "RTX PRO 6000 WS",
       "vram_gb": 96,
       "price_per_hr": 1.3341,
@@ -771,25 +795,13 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "54176100",
+      "gpu_id": "64888878",
       "gpu_name": "RTX PRO 6000 S",
       "vram_gb": 96,
       "price_per_hr": 1.3356,
       "price_per_vram_gb": 0.01391,
       "tier": "community",
-      "reliability": 0.996811,
-      "verified": false,
-      "deploy_url": "https://cloud.vast.ai/create/"
-    },
-    {
-      "provider": "Vast.ai",
-      "gpu_id": "61520316",
-      "gpu_name": "RTX PRO 6000 Max-Q",
-      "vram_gb": 96,
-      "price_per_hr": 1.3363,
-      "price_per_vram_gb": 0.01392,
-      "tier": "community",
-      "reliability": 0.9959475,
+      "reliability": 0.9937179,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -970,13 +982,13 @@
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "64190825",
+      "gpu_id": "68287314",
       "gpu_name": "B200",
       "vram_gb": 179,
-      "price_per_hr": 7.4903,
-      "price_per_vram_gb": 0.04185,
+      "price_per_hr": 7.5104,
+      "price_per_vram_gb": 0.04196,
       "tier": "community",
-      "reliability": 0.9959519,
+      "reliability": 0.998078,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
@@ -988,19 +1000,19 @@
       "price_per_hr": 8.1264,
       "price_per_vram_gb": 0.03238,
       "tier": "community",
-      "reliability": 0.9652897,
+      "reliability": 0.9652961,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     },
     {
       "provider": "Vast.ai",
-      "gpu_id": "67451122",
+      "gpu_id": "68382199",
       "gpu_name": "B300",
       "vram_gb": 269,
-      "price_per_hr": 8.1319,
-      "price_per_vram_gb": 0.03023,
+      "price_per_hr": 8.7604,
+      "price_per_vram_gb": 0.03257,
       "tier": "community",
-      "reliability": 0.9764958,
+      "reliability": 0.9845387,
       "verified": false,
       "deploy_url": "https://cloud.vast.ai/create/"
     }
