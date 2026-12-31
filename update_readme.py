@@ -354,7 +354,46 @@ def main() -> None:
             pre_h, rest_h = html_text.split(HTML_START, 1)
             _, post_h = rest_h.split(HTML_END, 1)
             html_updated = f"{pre_h}{HTML_START}\n{_gpu_rows_html(featured)}\n            {HTML_END}{post_h}"
+            import re
+            html_updated = re.sub(
+                r'(<strong id="gpu-count">)[^<]*(</strong>)',
+                rf'\g<1>{snap["count"]}\g<2>',
+                html_updated,
+            )
+            html_updated = re.sub(
+                r'(<strong id="updated-at">)[^<]*(</strong>)',
+                rf'\g<1>{html.escape(snap["updated_utc"])}\g<2>',
+                html_updated,
+            )
             DOCS_INDEX.write_text(html_updated, encoding="utf-8")
+
+    # Write llms.txt for AI search crawlers (ChatGPT / Perplexity / Claude)
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    top_lines = [
+        f"- {o['provider']} {o['gpu_name']} ({o.get('vram_gb', 0)} GB VRAM): ${float(o['price_per_hr']):.3f}/hr ({o['tier']}) -> {o['deploy_url']}"
+        for o in featured[:10]
+    ]
+    (DOCS_DIR / "llms.txt").write_text(
+        "# Live Cloud GPU & AI Model Price Radar\n\n"
+        f"> Auto-updated live hourly cloud GPU prices (RunPod, Vast.ai, ParalonCloud) and OpenRouter LLM API pricing.\n"
+        f"> Last updated: {snap['updated_utc']} ({snap['count']} live offers)\n\n"
+        "## Live Lowest GPU Offers\n" + "\n".join(top_lines) + "\n\n"
+        "## Pages\n"
+        f"- All GPUs & Break-Even Calculator: {BASE_URL}/\n"
+        f"- RTX 4090: {BASE_URL}/rtx-4090.html\n"
+        f"- RTX 5090: {BASE_URL}/rtx-5090.html\n"
+        f"- A100: {BASE_URL}/a100.html\n"
+        f"- H100: {BASE_URL}/h100.html\n"
+        f"- H200: {BASE_URL}/h200.html\n"
+        f"- ComfyUI / LTX-2.5 / Wan 2.2 / FLUX.1: {BASE_URL}/comfyui-ltx-cloud.html\n"
+        f"- Self-Host vs API Break-Even: {BASE_URL}/self-host-vs-api.html\n"
+        f"- Free OpenRouter LLM API ($0): {BASE_URL}/free-llm-api.html\n\n"
+        "## Machine-Readable Feeds & MCP\n"
+        "- GPU JSON feed: https://raw.githubusercontent.com/Mattooo-9/gpu-price-radar-mcp/main/data/live_prices.json\n"
+        "- AI Models JSON feed: https://raw.githubusercontent.com/Mattooo-9/ai-model-price-radar-mcp/main/data/live_models.json\n"
+        "- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=Mattooo-9\n",
+        encoding="utf-8",
+    )
 
     urls = _write_seo_pages(snap)
     iso_date = snap["updated_utc"].split(" ")[0]
